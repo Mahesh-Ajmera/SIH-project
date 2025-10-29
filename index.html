@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Water Treatment System</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0077b6, #0096c7);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 0.3rem 0 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* Use Panel */
+    .use-panel {
+      max-width: 1000px;
+      margin: 1.5rem auto 0;
+      padding: 1rem 1.25rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-left: 6px solid #00b4d8;
+    }
+
+    .use-panel h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+      color: #023047;
+    }
+
+    .use-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: #eef6ff;
+      color: #0b4a6f;
+      border: 1px solid #d7e9ff;
+    }
+    .chip.completed { background: #e9f7ef; color: #1d6b37; border-color: #cfeeda; }
+    .chip.running   { background: #fff7e6; color: #7a5a00; border-color: #ffe6b3; }
+    .chip.stopped   { background: #f7e9e9; color: #7a1d1d; border-color: #f0cfcf; }
+
+    .use-recommendation {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f9fafc;
+      border: 1px solid #e5ebf5;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #14364d;
+    }
+
+    /* Login Box */
+    .login-container {
+      max-width: 400px;
+      margin: 1rem auto 0;
+      background: white;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 1rem;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.6rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border 0.3s;
+    }
+
+    .login-container input:focus {
+      border-color: #0077b6;
+      outline: none;
+      box-shadow: 0 0 4px rgba(0,119,182,0.3);
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 0.75rem;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .login-container button:hover {
+      background: #005f87;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      padding: 1.25rem 2rem 2rem;
+      animation: fadeIn 0.6s ease;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stage {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 1.25rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stage:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .stage h3 {
+      color: #0077b6;
+      margin-top: 0;
+      font-size: 1.15rem;
+      border-bottom: 2px solid #eaf4f5;
+      padding-bottom: 0.5rem;
+    }
+
+    .sensor {
+      margin: 0.6rem 0;
+      font-size: 0.95rem;
+    }
+
+    .sensor span {
+      font-weight: 600;
+      color: #023047;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.6rem;
+    }
+
+    .controls button {
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .controls button:hover {
+      background: #005f87;
+    }
+
+    .controls button.off {
+      background: #d62828;
+    }
+
+    .controls button.off:hover {
+      background: #a71d1d;
+    }
+
+    .log {
+      font-size: 0.85rem;
+      background: #f9fafc;
+      border-radius: 8px;
+      padding: 0.6rem;
+      height: 120px;
+      overflow-y: auto;
+      margin-top: 0.6rem;
+      border: 1px solid #eee;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #023047;
+      color: white;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .hidden { display: none; }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Water Treatment Monitoring & Control System</h1>
+    <p>Stages: Primary (Solids), Secondary (Organic), Tertiary (Advanced)</p>
+  </header>
+
+  <div class="login-container" id="loginBox">
+    <h2>User Login</h2>
+    <input type="text" id="username" placeholder="Enter your username" />
+    <input type="password" id="password" placeholder="Enter your password" />
+    <button onclick="loginUser()">Login</button>
+  </div>
+
+  <section class="use-panel hidden" id="usePanel">
+    <h2>Recommended use</h2>
+    <div class="use-status">
+      <div class="chip" id="chipPrimary">Primary: <span id="chipPrimaryState">idle</span></div>
+      <div class="chip" id="chipSecondary">Secondary: <span id="chipSecondaryState">idle</span></div>
+      <div class="chip" id="chipTertiary">Tertiary: <span id="chipTertiaryState">idle</span></div>
+    </div>
+    <div class="use-recommendation" id="useRecommendation">
+      Run and complete a stage to see recommended usage.
+    </div>
+  </section>
+
+  <main class="dashboard hidden" id="dashboard">
+    <section class="stage" id="primary">
+      <h3>Primary Treatment</h3>
+      <div class="sensor">Turbidity: <span id="turbidity">--</span> NTU</div>
+      <div class="sensor">Flow Rate: <span id="flowPrimary">--</span> L/s</div>
+      <div class="controls">
+        <button onclick="toggleStage('primary')" id="primaryBtn">Start</button>
+      </div>
+      <div class="log" id="primaryLog"></div>
+    </section>
+
+    <section class="stage" id="secondary">
+      <h3>Secondary Treatment</h3>
+      <div class="sensor">BOD Level: <span id="bod">--</span> mg/L</div>
+      <div class="sensor">Dissolved Oxygen: <span id="oxygen">--</span> mg/L</div>
+      <div class="controls">
+        <button onclick="toggleStage('secondary')" id="secondaryBtn">Start</button>
+      </div>
+      <div class="log" id="secondaryLog"></div>
+    </section>
+
+    <section class="stage" id="tertiary">
+      <h3>Tertiary Treatment</h3>
+      <div class="sensor">Nitrate: <span id="nitrate">--</span> mg/L</div>
+      <div class="sensor">Phosphate: <span id="phosphate">--</span> mg/L</div>
+      <div class="controls">
+        <button onclick="toggleStage('tertiary')" id="tertiaryBtn">Start</button>
+      </div>
+      <div class="log" id="tertiaryLog"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Smart Water Circular System | Promoting Reuse, Reduce & Recycle</p>
+  </footer>
+
+  <script>
+    const intervals = {};
+    const stageState = { primary: 'idle', secondary: 'idle', tertiary: 'idle' };
+
+    function random(min, max) {
+      return (Math.random() * (max - min) + min).toFixed(2);
+    }
+
+    function updatePrimary() {
+      document.getElementById("turbidity").textContent = random(5, 30);
+      document.getElementById("flowPrimary").textContent = random(10, 50);
+      logMessage('primaryLog', 'Primary treatment running...');
+    }
+
+    function updateSecondary() {
+      document.getElementById("bod").textContent = random(10, 60);
+      document.getElementById("oxygen").textContent = random(4, 9);
+      logMessage('secondaryLog', 'Secondary treatment processing...');
+    }
+
+    function updateTertiary() {
+      document.getElementById("nitrate").textContent = random(0.5, 5);
+      document.getElementById("phosphate").textContent = random(0.1, 2);
+      logMessage('tertiaryLog', 'Tertiary treatment purifying...');
+    }
+
+    function toggleStage(stage) {
+      const btn = document.getElementById(stage + "Btn");
+      const isRunning = intervals[stage];
+
+      if (isRunning) {
+        clearInterval(intervals[stage]);
+        intervals[stage] = null;
+        btn.textContent = "Start";
+        btn.classList.remove("off");
+        logMessage(stage + "Log", "Stage stopped. Marked as completed.");
+        setStageState(stage, 'completed');
+        updateUseRecommendation();
+      } else {
+        let updater;
+        if (stage === "primary") updater = updatePrimary;
+        if (stage === "secondary") updater = updateSecondary;
+        if (stage === "tertiary") updater = updateTertiary;
+
+        updater();
+        intervals[stage] = setInterval(updater, 2000);
+        btn.textContent = "Stop";
+        btn.classList.add("off");
+        logMessage(stage + "Log", "Stage started.");
+        setStageState(stage, 'running');
+        updateUseRecommendation();
+      }
+    }
+
+    function logMessage(id, msg) {
+      const log = document.getElementById(id);
+      const time = new Date().toLocaleTimeString();
+      log.innerHTML += `[${time}] ${msg}<br>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function loginUser() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username && password) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("usePanel").classList.remove("hidden");
+        logMessage('primaryLog', `User "${username}" logged in.`);
+        logMessage('secondaryLog', `User "${username}" logged in.`);
+        logMessage('tertiaryLog', `User "${username}" logged in.`);
+        updateUseRecommendation();
+      } else {
+        alert("Please enter both username and password.");
+      }
+    }
+
+    function setStageState(stage, state) {
+      stageState[stage] = state;
+      const chipId = stage === 'primary' ? 'chipPrimary' :
+                     stage === 'secondary' ? 'chipSecondary' : 'chipTertiary';
+      const chip = document.getElementById(chipId);
+      const chipTextId = chipId + 'State';
+      document.getElementById(chipTextId).textContent = state;
+
+      chip.classList.remove('completed', 'running', 'stopped');
+      chip.classList.add(state === 'completed' ? 'completed' :
+                         state === 'running' ? 'running' : 'stopped');
+    }
+
+    function updateUseRecommendation() {
+      const rec = document.getElementById('useRecommendation');
+
+      // Priority: Tertiary > Secondary > Primary
+      if (stageState.tertiary === 'completed') {
+        rec.textContent = 'Tertiary purification completed: Purified water can be used for safe drinking water.';
+      } else if (stageState.secondary === 'completed') {
+        rec.textContent = 'Secondary purification completed: Filtered water is suitable for agricultural use.';
+      } else if (stageState.primary === 'completed') {
+        rec.textContent = 'Primary purification completed: Filtered water can be used for industrial use.';
+      } else {
+        rec.textContent = 'Run and complete a stage to see recommended usage.';
+      }
+    }
+  </script>
+</body>
+</html>
+
+
